@@ -11,22 +11,23 @@ make.fun's "Undervisited Radar: Rank the Next Roblox Breakout" bounty.
 
 ## How it works
 
-`main.py` (Python 3.13, standard library only) scores every eligible game
-with a logistic model fitted on the 12 public practice snapshots:
+`main.py` (Python 3.13, standard library only) gives every eligible game
+a breakout probability from a logistic model fitted on the 12 public
+practice snapshots:
 
 - **Recent level** — the median of the last 3 nonzero daily visits
-  (median, not mean, so a one-day spike cannot carry a flat game).
+  (a median, not a mean, so a single spike day cannot carry a flat game).
 - **Growth** — log-linear slopes over the last 7 and all 14 days, shrunk
-  toward zero by the amount of history behind them: a slope from two days
-  of data is mostly day-to-day noise.
+  toward zero in proportion to how little history backs them: a slope
+  fitted to two days of data is mostly day-to-day noise.
 - **Staying power** — favorites share and average session length, the
   noisy signs of how long growth lasts.
-- **Distance to the bar** — log of the daily rate a game still needs to
-  reach 100k, against its recent level.
-- **Week context** — the drift of established games' daily visits tells
-  the kind of week: under ~0.98 nothing breaks out, so the answer is the
-  empty list; a rising platform means more picks (5 in a quiet/normal
-  week, 10 in a viral week).
+- **Distance to the bar** — the log of the daily rate a game still needs
+  to reach 100k, measured against its recent level.
+- **Week context** — the drift of established games' daily visits says
+  what kind of week it is: below ~0.98 nothing breaks out, so the answer
+  is the empty list; a rising platform earns more picks (5 in a
+  quiet/normal week, 10 in a viral week).
 
 The output is deterministic: the same snapshot always yields the same
 bytes.
